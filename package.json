@@ -1,0 +1,22 @@
+{
+  "name": "stepout",
+  "version": "1.0.0",
+  "description": "StepOut - Unified Platform for Events, Dining & Marketplace",
+  "private": true,
+  "scripts": {
+    "start": "concurrently \"npm run start:backend\" \"npm run start:admin\"",
+    "start:backend": "cd backend && npm start",
+    "start:admin": "cd admin && npm start",
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:admin\"",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:admin": "cd admin && npm run dev",
+    "install:all": "npm install && cd backend && npm install && cd ../admin && npm install"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

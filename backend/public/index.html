@@ -1,0 +1,2646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StepOut - Indore's Premium Events & Dining</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ============================================
+           Design Variables & Reset
+           ============================================ */
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #111118;
+            --bg-card: #18181f;
+            --bg-input: #1c1c24;
+            --border-color: rgba(255,255,255,0.06);
+            --text-primary: #f0f0f5;
+            --text-secondary: rgba(255,255,255,0.6);
+            --text-muted: rgba(255,255,255,0.35);
+            --accent: #e8f53a;
+            --accent-2: #ff4d6d;
+            --green: #4ade80;
+            --shadow: 0 8px 32px rgba(0,0,0,0.4);
+            --radius: 16px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-primary); }
+        ::-webkit-scrollbar-thumb { background: var(--bg-card); border-radius: 3px; }
+
+        /* ============================================
+           Container & Layout
+           ============================================ */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ============================================
+           Button Styles
+           ============================================ */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            border: none;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #000;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(232,245,58,0.3);
+        }
+
+        .btn-secondary {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+        .btn-secondary:hover {
+            border-color: var(--text-secondary);
+        }
+
+        .btn-danger {
+            background: var(--accent-2);
+            color: #fff;
+        }
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(255,77,109,0.3);
+        }
+
+        .btn-sm { padding: 8px 16px; font-size: 0.8rem; }
+        .btn-block { width: 100%; justify-content: center; }
+
+        /* ============================================
+           Navigation Bar
+           ============================================ */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(10,10,15,0.92);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0 32px;
+            height: 68px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.8rem;
+            letter-spacing: 3px;
+            color: var(--accent);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .nav-logo span { color: var(--text-primary); }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* User profile pill in navigation */
+        .user-pill {
+            display: none;
+            align-items: center;
+            gap: 10px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 50px;
+            padding: 4px 12px 4px 4px;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+        .user-pill:hover { border-color: var(--accent); }
+        .user-pill .avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: #000;
+            font-weight: 700;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .user-pill .name {
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        .user-pill .logout-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 0.8rem;
+            padding: 4px;
+            transition: color 0.3s;
+        }
+        .user-pill .logout-btn:hover { color: var(--accent-2); }
+
+        /* ============================================
+           Category Tabs
+           ============================================ */
+        .category-tabs {
+            display: flex;
+            gap: 0;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 4px;
+            width: fit-content;
+            margin: 32px 0;
+        }
+        .category-tab {
+            padding: 12px 32px;
+            border-radius: 9px;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .category-tab:hover { color: var(--text-secondary); }
+        .category-tab.active {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            box-shadow: var(--shadow);
+        }
+        .category-tab .icon { margin-right: 6px; }
+
+        /* ============================================
+           Sub Categories
+           ============================================ */
+        .sub-categories {
+            display: none;
+            gap: 10px;
+            margin: -16px 0 24px;
+            flex-wrap: wrap;
+        }
+        .sub-categories.show { display: flex; }
+        .sub-cat {
+            padding: 8px 22px;
+            border-radius: 50px;
+            border: 1px solid var(--border-color);
+            background: transparent;
+            color: var(--text-secondary);
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .sub-cat:hover { border-color: var(--accent); color: var(--accent); }
+        .sub-cat.active {
+            background: var(--accent);
+            color: #000;
+            border-color: var(--accent);
+        }
+
+        /* ============================================
+           Section Headers
+           ============================================ */
+        .section-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            margin: 40px 0 24px;
+        }
+        .section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            letter-spacing: 1px;
+        }
+
+        /* ============================================
+           Event Cards
+           ============================================ */
+        .event-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .event-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .event-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(232,245,58,0.2);
+            box-shadow: 0 24px 48px rgba(0,0,0,0.5);
+        }
+
+        .event-image-wrap {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #1a1025, #0f1a1f);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .event-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.5s ease;
+        }
+        .event-card:hover .event-image { transform: scale(1.03); }
+
+        .event-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            z-index: 2;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 4px 12px;
+            border-radius: 4px;
+            background: var(--accent);
+            color: #000;
+        }
+        .event-badge.sold-out {
+            background: var(--accent-2);
+            color: #fff;
+        }
+
+        .event-body {
+            padding: 16px 18px 20px;
+        }
+        .event-name {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        .event-meta {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            margin-bottom: 3px;
+        }
+        .event-meta i { color: var(--accent); width: 14px; font-size: 0.7rem; }
+
+        .event-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-color);
+        }
+        .event-price {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            color: var(--accent);
+            letter-spacing: 1px;
+        }
+
+        /* ============================================
+           Restaurant Cards
+           ============================================ */
+        .restaurant-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 20px;
+        }
+
+        .restaurant-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            display: flex;
+            transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+            cursor: pointer;
+        }
+        .restaurant-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255,77,109,0.2);
+            box-shadow: 0 20px 44px rgba(0,0,0,0.45);
+        }
+
+        .restaurant-image-wrap {
+            width: 200px;
+            min-height: 200px;
+            flex-shrink: 0;
+            overflow: hidden;
+            background: linear-gradient(135deg, #1a1025, #0f1a1f);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .restaurant-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            object-position: center;
+            transition: transform 0.5s;
+        }
+        .restaurant-card:hover .restaurant-image { transform: scale(1.06); }
+
+        .restaurant-body {
+            padding: 16px 18px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .restaurant-name {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .restaurant-veg {
+            display: inline-block;
+            background: rgba(74,222,128,0.12);
+            color: var(--green);
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 3px 12px;
+            border-radius: 4px;
+            margin-bottom: 6px;
+        }
+        .restaurant-meta {
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 2px;
+        }
+        .restaurant-meta i { color: var(--accent-2); width: 14px; }
+
+        /* ============================================
+           C2C Marketplace Cards
+           ============================================ */
+        .marketplace-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .marketplace-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+            cursor: pointer;
+        }
+        .marketplace-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(232,245,58,0.15);
+            box-shadow: 0 20px 44px rgba(0,0,0,0.45);
+        }
+
+        .marketplace-image-wrap {
+            position: relative;
+            height: 180px;
+            background: linear-gradient(135deg, #1a1025, #0f1a1f);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .marketplace-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .marketplace-image-wrap .fallback-icon { font-size: 3rem; opacity: 0.3; }
+
+        .marketplace-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: var(--accent);
+            color: #000;
+            font-size: 0.6rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .marketplace-badge.sold { background: var(--bg-card); color: var(--text-muted); }
+
+        .marketplace-body {
+            padding: 14px 16px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .marketplace-event {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .marketplace-meta {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 2px;
+        }
+        .marketplace-meta i { color: var(--accent-2); width: 14px; }
+
+        .marketplace-seller {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+            padding-top: 8px;
+            border-top: 1px solid var(--border-color);
+        }
+        .marketplace-seller i { color: var(--accent); margin-right: 4px; }
+
+        .marketplace-prices {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 8px;
+        }
+        .marketplace-original-price {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-decoration: line-through;
+        }
+        .marketplace-selling-price {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.3rem;
+            color: var(--accent);
+            letter-spacing: 1px;
+        }
+
+        .marketplace-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* ============================================
+           Purchase Modal Components
+           ============================================ */
+        .purchase-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+        .purchase-item {
+            background: var(--bg-input);
+            border-radius: 8px;
+            padding: 12px 16px;
+        }
+        .purchase-item .label {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .purchase-item .value {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+        .purchase-item .value.accent { color: var(--accent); }
+        .purchase-item .value.line-through { text-decoration: line-through; color: var(--text-muted); }
+
+        /* ============================================
+           Modal System
+           ============================================ */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(12px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+        .modal-overlay.open { display: flex; }
+
+        .modal {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            width: 100%;
+            max-width: 520px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 32px;
+            position: relative;
+            animation: modalIn 0.3s ease;
+        }
+        .modal-wide { max-width: 640px; }
+
+        @keyframes modalIn {
+            from { transform: translateY(24px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-close:hover {
+            color: var(--text-primary);
+            border-color: var(--text-secondary);
+        }
+
+        .modal-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+        .modal-subtitle {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+        }
+
+        /* ============================================
+           Form Styles
+           ============================================ */
+        .form-group { margin-bottom: 16px; }
+        .form-group label {
+            display: block;
+            font-size: 0.72rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 12px 16px;
+            color: var(--text-primary);
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--accent);
+        }
+        .form-group input.error { border-color: var(--accent-2); }
+        .form-group .error-text {
+            font-size: 0.72rem;
+            color: var(--accent-2);
+            margin-top: 4px;
+            display: none;
+        }
+        .form-group .error-text.show { display: block; }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        /* Password strength indicator */
+        .password-strength {
+            height: 3px;
+            border-radius: 2px;
+            margin-top: 6px;
+            background: var(--border-color);
+            overflow: hidden;
+        }
+        .password-strength-bar {
+            height: 100%;
+            border-radius: 2px;
+            transition: width 0.3s;
+            width: 0;
+        }
+
+        /* ============================================
+           Booking Details
+           ============================================ */
+        .booking-detail {
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-bottom: 16px;
+        }
+        .booking-detail .row {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            font-size: 0.9rem;
+        }
+        .booking-detail .row:last-child {
+            border-top: 1px solid var(--border-color);
+            padding-top: 12px;
+            margin-top: 6px;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+        .booking-detail .row .label { color: var(--text-secondary); }
+        .booking-detail .row .value.accent { color: var(--accent); }
+
+        .age-badge {
+            display: inline-block;
+            background: rgba(232,245,58,0.08);
+            border: 1px solid rgba(232,245,58,0.1);
+            border-radius: 4px;
+            padding: 2px 10px;
+            font-size: 0.7rem;
+            color: var(--accent);
+        }
+
+        /* ============================================
+           Toast Notifications
+           ============================================ */
+        #toast {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 14px 24px;
+            font-size: 0.9rem;
+            transform: translateY(80px);
+            opacity: 0;
+            transition: all 0.35s ease;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            max-width: 360px;
+        }
+        #toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        #toast.success { border-color: var(--green); }
+        #toast.error { border-color: var(--accent-2); }
+        #toast .icon { font-size: 1.2rem; }
+
+        /* ============================================
+           Loading Spinner
+           ============================================ */
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--border-color);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* ============================================
+           Empty State
+           ============================================ */
+        .empty-state {
+            grid-column: 1/-1;
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-secondary);
+        }
+        .empty-state .icon { font-size: 2.8rem; opacity: 0.3; display: block; margin-bottom: 12px; }
+        .empty-state h3 { font-size: 1.1rem; color: var(--text-primary); margin-bottom: 4px; }
+
+        /* ============================================
+           Scroll to Top Button
+           ============================================ */
+        #scrollTop {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: #000;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            box-shadow: 0 4px 16px rgba(232,245,58,0.3);
+            transition: all 0.3s;
+        }
+        #scrollTop.show { display: flex; }
+        #scrollTop:hover { transform: translateY(-2px); }
+
+        /* Password requirement indicators */
+        .pw-req {
+            font-size: 0.7rem;
+            display: inline-block;
+            margin-right: 10px;
+            transition: all 0.3s;
+        }
+        .pw-req.met { color: var(--green); }
+        .pw-req.unmet { color: var(--accent-2); }
+
+        /* ============================================
+           Responsive Design
+           ============================================ */
+        @media (max-width: 768px) {
+            nav { padding: 0 16px; }
+            .container { padding: 0 16px; }
+            .category-tabs { width: 100%; overflow-x: auto; flex-wrap: nowrap; }
+            .category-tab { padding: 10px 18px; font-size: 0.9rem; white-space: nowrap; }
+            .sub-cat { padding: 6px 14px; font-size: 0.82rem; }
+            .event-grid { grid-template-columns: 1fr; }
+            .restaurant-grid { grid-template-columns: 1fr; }
+            .restaurant-image-wrap { width: 120px; min-height: 120px; }
+            .restaurant-image { height: 120px; }
+            .marketplace-grid { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+            .modal { padding: 24px 20px; margin: 16px; }
+            .section-title { font-size: 1.6rem; }
+        }
+
+        @media (max-width: 480px) {
+            .restaurant-image-wrap { width: 100px; min-height: 100px; }
+            .restaurant-image { height: 100px; }
+            .user-pill .name { display: none; }
+            .event-image-wrap { height: 160px; }
+            .marketplace-image-wrap { height: 140px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+    NAVIGATION
+    ============================================ -->
+    <nav>
+        <a href="/" class="nav-logo">
+            <i class="fas fa-ticket-alt" style="font-size: 1.4rem;"></i>
+            STEP<span>OUT</span>
+        </a>
+
+        <div class="nav-right">
+            <div id="authButtons" style="display:flex; gap:8px;">
+                <button class="btn btn-secondary btn-sm" onclick="openModal('loginModal')">Log In</button>
+                <button class="btn btn-primary btn-sm" onclick="openModal('registerModal')">Sign Up</button>
+            </div>
+
+            <div class="user-pill" id="userPill" style="display:none;">
+                <a href="/profile" style="text-decoration:none; display:flex; align-items:center; gap:10px; color:inherit; cursor:pointer;">
+                    <div class="avatar" id="userAvatar">U</div>
+                    <span class="name" id="userName">User</span>
+                </a>
+                <button class="logout-btn" onclick="logout()" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:0.9rem;padding:4px;">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================
+    MAIN CONTENT
+    ============================================ -->
+    <main class="container">
+
+        <!-- Welcome Banner -->
+        <div style="background:linear-gradient(135deg, rgba(232,245,58,0.05), rgba(255,77,109,0.05)); border:1px solid rgba(232,245,58,0.08); border-radius:var(--radius); padding:32px 36px; margin:32px 0 0; text-align:center;">
+            <h1 style="font-family:'Bebas Neue',sans-serif; font-size:2.8rem; letter-spacing:2px; margin-bottom:4px;">
+                Craving adventure? Explore 
+                <span style="color:var(--accent);">Indore's</span> top 
+                <span style="color:#4a9eff;">events</span> and 
+                <span style="color:#4a9eff;">culinary</span> hotspots.
+            </h1>
+            <p style="color:var(--text-secondary); font-size:1rem; max-width:600px; margin:0 auto;">
+                Book tickets for the hottest events and reserve tables at Indore's finest restaurants.
+            </p>
+        </div>
+
+        <!-- Category Navigation Tabs -->
+        <div class="category-tabs" id="categoryTabs">
+            <button class="category-tab active" data-tab="events" onclick="switchTab('events', this)">
+                <span class="icon">🎟️</span> Events
+            </button>
+            <button class="category-tab" data-tab="dining" onclick="switchTab('dining', this)">
+                <span class="icon">🍽️</span> Dining
+            </button>
+            <button class="category-tab" data-tab="marketplace" onclick="switchTab('marketplace', this)">
+                <span class="icon">🏷️</span> C2C Marketplace
+            </button>
+        </div>
+
+        <!-- Event Sub-Category Filters -->
+        <div class="sub-categories show" id="subCategories">
+            <button class="sub-cat active" data-category="all" onclick="filterEvents('all', this)">All</button>
+            <button class="sub-cat" data-category="music" onclick="filterEvents('music', this)">🎵 Music</button>
+            <button class="sub-cat" data-category="comedy" onclick="filterEvents('comedy', this)">😂 Comedy</button>
+            <button class="sub-cat" data-category="sports" onclick="filterEvents('sports', this)">🏃 Sports</button>
+        </div>
+
+        <!-- EVENTS SECTION -->
+        <div id="eventsSection">
+            <div class="section-header">
+                <h2 class="section-title" id="eventsTitle">UPCOMING EVENTS</h2>
+                <span style="color:var(--text-muted); font-size:0.85rem;" id="eventCount"></span>
+            </div>
+            <div class="event-grid" id="eventsGrid">
+                <div class="empty-state"><span class="spinner"></span><p style="margin-top:12px;">Loading events...</p></div>
+            </div>
+        </div>
+
+        <!-- DINING SECTION -->
+        <div id="diningSection" style="display:none;">
+            <div class="section-header">
+                <h2 class="section-title">PREMIUM DINING</h2>
+                <span style="color:var(--text-muted); font-size:0.85rem;" id="restaurantCount"></span>
+            </div>
+            <div class="restaurant-grid" id="restaurantsGrid">
+                <div class="empty-state"><span class="spinner"></span><p style="margin-top:12px;">Loading restaurants...</p></div>
+            </div>
+        </div>
+
+        <!-- C2C MARKETPLACE SECTION -->
+        <div id="marketplaceSection" style="display:none;">
+            <div class="section-header">
+                <h2 class="section-title">🏷️ C2C MARKETPLACE</h2>
+                <div style="display:flex; gap:10px;">
+                    <button class="btn btn-primary btn-sm" onclick="openListTicketModal()">
+                        <i class="fas fa-plus-circle"></i> List Tickets
+                    </button>
+                    <a href="/profile" class="btn btn-secondary btn-sm" style="text-decoration:none;">Apply to Sell</a>
+                </div>
+            </div>
+            <div class="marketplace-grid" id="marketplaceGrid">
+                <div class="empty-state"><span class="spinner"></span><p style="margin-top:12px;">Loading marketplace...</p></div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ============================================
+    LOGIN MODAL
+    ============================================ -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('loginModal')">✕</button>
+            <div class="modal-title">Welcome Back</div>
+            <div class="modal-subtitle">Sign in to book events &amp; reserve tables</div>
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="loginEmail" placeholder="you@example.com">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="loginPassword" placeholder="••••••••" onkeydown="if(event.key==='Enter') login()">
+            </div>
+
+            <button class="btn btn-primary btn-block" onclick="login()" id="loginBtn">Sign In</button>
+
+            <p style="text-align:center; margin-top:16px; color:var(--text-secondary); font-size:0.85rem;">
+                Don't have an account? <a href="#" onclick="switchModal('loginModal','registerModal')" style="color:var(--accent); text-decoration:none; font-weight:600;">Sign up free →</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- ============================================
+    REGISTER MODAL
+    ============================================ -->
+    <div class="modal-overlay" id="registerModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('registerModal')">✕</button>
+            <div class="modal-title">Join StepOut</div>
+            <div class="modal-subtitle">Create your account to get started</div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>First Name *</label>
+                    <input type="text" id="regFirstName" placeholder="John">
+                </div>
+                <div class="form-group">
+                    <label>Last Name</label>
+                    <input type="text" id="regLastName" placeholder="Doe">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Email Address *</label>
+                <input type="email" id="regEmail" placeholder="you@example.com">
+                <div class="error-text" id="regEmailError">Please enter a valid email address</div>
+            </div>
+
+            <div class="form-group">
+                <label>Phone Number *</label>
+                <input type="tel" id="regPhone" placeholder="9876543210" maxlength="10" 
+                       oninput="validatePhone(this)" onblur="validatePhoneBlur(this)">
+                <div class="error-text" id="regPhoneError">Phone number must be exactly 10 digits</div>
+            </div>
+
+            <div class="form-group">
+                <label>Password *</label>
+                <input type="password" id="regPassword" placeholder="Create a strong password" oninput="checkPasswordStrength(this.value)">
+                
+                <div style="font-size:0.7rem; margin-top:6px; line-height:1.8;">
+                    <span class="pw-req unmet" id="pwReq8">❌ 8+ characters</span>
+                    <span class="pw-req unmet" id="pwReqUpper">❌ Uppercase</span>
+                    <span class="pw-req unmet" id="pwReqLower">❌ Lowercase</span>
+                    <span class="pw-req unmet" id="pwReqNumber">❌ Number</span>
+                    <span class="pw-req unmet" id="pwReqSpecial">❌ Special character</span>
+                </div>
+                
+                <div class="password-strength"><div class="password-strength-bar" id="passwordStrengthBar"></div></div>
+                <div class="error-text" id="regPasswordError">Please meet all password requirements</div>
+            </div>
+
+            <div class="form-group">
+                <label>Confirm Password *</label>
+                <input type="password" id="regConfirmPassword" placeholder="Confirm your password" oninput="checkConfirmMatch()">
+                <div class="error-text" id="regConfirmError">Passwords do not match</div>
+                <div id="confirmMatch" style="font-size:0.7rem; margin-top:4px;"></div>
+            </div>
+
+            <button class="btn btn-primary btn-block" onclick="register()" id="registerBtn">Create Account</button>
+
+            <p style="text-align:center; margin-top:16px; color:var(--text-secondary); font-size:0.85rem;">
+                Already have an account? <a href="#" onclick="switchModal('registerModal','loginModal')" style="color:var(--accent); text-decoration:none; font-weight:600;">Sign in →</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- ============================================
+    BOOKING MODAL
+    ============================================ -->
+    <div class="modal-overlay" id="bookingModal">
+        <div class="modal modal-wide">
+            <button class="modal-close" onclick="closeModal('bookingModal')">✕</button>
+            <div class="modal-title" id="bookingModalTitle">Book Tickets</div>
+            <div class="modal-subtitle" id="bookingModalSub">Complete your booking</div>
+
+            <div id="bookingContent"></div>
+
+            <button class="btn btn-primary btn-block" onclick="proceedToPayment()" id="bookingConfirmBtn">
+                <i class="fas fa-credit-card"></i> Proceed to Payment
+            </button>
+            <button class="btn btn-secondary btn-block" onclick="closeModal('bookingModal')" style="margin-top:10px;">Cancel</button>
+        </div>
+    </div>
+
+    <!-- ============================================
+    PAYMENT MODAL
+    ============================================ -->
+    <div class="modal-overlay" id="paymentModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('paymentModal')">✕</button>
+            <div class="modal-title">💳 Complete Payment</div>
+            <div class="modal-subtitle">Complete your booking</div>
+            
+            <div id="paymentSummary" style="background:var(--bg-input);border-radius:12px;padding:16px;margin-bottom:20px;"></div>
+            
+            <div class="form-group">
+                <label>Payment Method</label>
+                <select id="paymentMethod" style="width:100%;background:var(--bg-input);border:1px solid var(--border-color);border-radius:10px;padding:12px 16px;color:var(--text-primary);font-family:'Outfit',sans-serif;font-size:0.9rem;outline:none;">
+                    <option value="upi">📱 UPI (GPay, PhonePe, Paytm)</option>
+                    <option value="card">💳 Credit/Debit Card</option>
+                    <option value="netbanking">🏦 Net Banking</option>
+                    <option value="wallet">👛 Wallet</option>
+                </select>
+            </div>
+            
+            <div style="display:flex;gap:12px;margin-top:20px;">
+                <button class="btn btn-primary btn-block" onclick="processPayment()" id="paymentBtn">
+                    <i class="fas fa-lock"></i> Pay Now
+                </button>
+                <button class="btn btn-secondary" onclick="closeModal('paymentModal')">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+    LIST TICKET MODAL
+    ============================================ -->
+    <div class="modal-overlay" id="listTicketModal">
+        <div class="modal modal-wide">
+            <button class="modal-close" onclick="closeModal('listTicketModal')">✕</button>
+            <div class="modal-title">🎫 List Your Ticket</div>
+            <div class="modal-subtitle">Sell your ticket in the C2C Marketplace</div>
+
+            <div id="listTicketContent">
+                <div class="empty-state"><span class="spinner"></span><p style="margin-top:12px;">Loading eligible events...</p></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+    PURCHASE MODAL
+    ============================================ -->
+    <div class="modal-overlay" id="purchaseModal">
+        <div class="modal modal-wide">
+            <button class="modal-close" onclick="closeModal('purchaseModal')">✕</button>
+            <div class="modal-title">🛒 Buy Ticket</div>
+            <div class="modal-subtitle">Complete your purchase from the C2C Marketplace</div>
+
+            <div id="purchaseContent"></div>
+        </div>
+    </div>
+
+    <!-- ============================================
+    TOAST NOTIFICATION
+    ============================================ -->
+    <div id="toast"></div>
+
+    <!-- ============================================
+    SCROLL TO TOP BUTTON
+    ============================================ -->
+    <button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- ============================================
+    JAVASCRIPT - APPLICATION LOGIC
+    ============================================ -->
+    <script>
+        'use strict';
+
+        // ==========================================
+        // API Configuration
+        // ==========================================
+        const API_URL = 'http://localhost:5000/api';
+        let token = localStorage.getItem('authToken');
+        let currentUser = JSON.parse(localStorage.getItem('user') || 'null');
+
+        // ==========================================
+        // Application State
+        // ==========================================
+        let allEvents = [];
+        let allRestaurants = [];
+        let allMarketplace = [];
+        let currentCategory = 'all';
+        let currentTab = 'events';
+        let bookingData = null;
+        let pendingBooking = null;
+
+        // ==========================================
+        // Initialize Application
+        // ==========================================
+        document.addEventListener('DOMContentLoaded', function() {
+            updateUI();
+            loadEvents();
+            loadRestaurants();
+            loadMarketplace();
+            setupScrollTop();
+        });
+
+        // ==========================================
+        // User Interface Updates
+        // ==========================================
+        function updateUI() {
+            var authBtns = document.getElementById('authButtons');
+            var userPill = document.getElementById('userPill');
+
+            if (token && currentUser) {
+                authBtns.style.display = 'none';
+                userPill.style.display = 'flex';
+                var name = currentUser.name || currentUser.firstName || 'User';
+                document.getElementById('userAvatar').textContent = name[0].toUpperCase();
+                document.getElementById('userName').textContent = name.split(' ')[0];
+            } else {
+                authBtns.style.display = 'flex';
+                userPill.style.display = 'none';
+            }
+        }
+
+        // ==========================================
+        // Phone Number Validation
+        // ==========================================
+        function validatePhone(input) {
+            input.value = input.value.replace(/\D/g, '');
+            if (input.value.length > 10) {
+                input.value = input.value.slice(0, 10);
+            }
+            
+            var errorEl = document.getElementById('regPhoneError');
+            var phone = input.value;
+            
+            if (phone.length === 0) {
+                input.classList.remove('error');
+                errorEl.classList.remove('show');
+                input.style.borderColor = '';
+                return;
+            }
+            
+            if (phone.length === 10 && /^\d{10}$/.test(phone)) {
+                input.classList.remove('error');
+                errorEl.classList.remove('show');
+                input.style.borderColor = 'var(--green)';
+            } else {
+                input.classList.add('error');
+                errorEl.classList.add('show');
+                input.style.borderColor = 'var(--accent-2)';
+            }
+        }
+
+        function validatePhoneBlur(input) {
+            var errorEl = document.getElementById('regPhoneError');
+            var phone = input.value;
+            
+            if (phone.length > 0 && phone.length !== 10) {
+                input.classList.add('error');
+                errorEl.classList.add('show');
+                input.style.borderColor = 'var(--accent-2)';
+            } else if (phone.length === 10) {
+                input.classList.remove('error');
+                errorEl.classList.remove('show');
+                input.style.borderColor = 'var(--green)';
+            }
+        }
+
+        // ==========================================
+        // Password Strength Validation
+        // ==========================================
+        function checkPasswordStrength(password) {
+            var reqs = {
+                length: document.getElementById('pwReq8'),
+                upper: document.getElementById('pwReqUpper'),
+                lower: document.getElementById('pwReqLower'),
+                number: document.getElementById('pwReqNumber'),
+                special: document.getElementById('pwReqSpecial')
+            };
+            
+            var checks = {
+                length: password.length >= 8,
+                upper: /[A-Z]/.test(password),
+                lower: /[a-z]/.test(password),
+                number: /[0-9]/.test(password),
+                special: /[!@#$%^&*(),.?":{}|<>]/.test(password)
+            };
+            
+            var allMet = true;
+            Object.keys(reqs).forEach(function(key) {
+                if (checks[key]) {
+                    reqs[key].textContent = '✅ ' + reqs[key].textContent.substring(2);
+                    reqs[key].className = 'pw-req met';
+                } else {
+                    reqs[key].textContent = '❌ ' + reqs[key].textContent.substring(2);
+                    reqs[key].className = 'pw-req unmet';
+                    allMet = false;
+                }
+            });
+
+            var bar = document.getElementById('passwordStrengthBar');
+            var metCount = Object.values(checks).filter(function(v) { return v; }).length;
+            var score = metCount / 5 * 100;
+            bar.style.width = score + '%';
+            var colors = ['var(--accent-2)', 'var(--accent-2)', 'orange', 'var(--green)', 'var(--green)', 'var(--green)'];
+            bar.style.background = colors[metCount] || 'var(--accent-2)';
+
+            return allMet;
+        }
+
+        function checkConfirmMatch() {
+            var password = document.getElementById('regPassword').value;
+            var confirm = document.getElementById('regConfirmPassword').value;
+            var matchEl = document.getElementById('confirmMatch');
+            var errorEl = document.getElementById('regConfirmError');
+            
+            if (confirm.length === 0) {
+                matchEl.textContent = '';
+                errorEl.classList.remove('show');
+                return;
+            }
+            
+            if (password === confirm) {
+                matchEl.textContent = '✅ Passwords match!';
+                matchEl.style.color = 'var(--green)';
+                errorEl.classList.remove('show');
+                document.getElementById('regConfirmPassword').classList.remove('error');
+            } else {
+                matchEl.textContent = '❌ Passwords do not match';
+                matchEl.style.color = 'var(--accent-2)';
+                errorEl.classList.add('show');
+                document.getElementById('regConfirmPassword').classList.add('error');
+            }
+        }
+
+        function validatePassword(password) {
+            var errors = [];
+            if (password.length < 8) errors.push('At least 8 characters');
+            if (!/[A-Z]/.test(password)) errors.push('One uppercase letter');
+            if (!/[a-z]/.test(password)) errors.push('One lowercase letter');
+            if (!/[0-9]/.test(password)) errors.push('One number');
+            if (!/[!@#$%^&*(),.?":{}|<>]/.test(password)) errors.push('One special character');
+            return errors;
+        }
+
+        // ==========================================
+        // User Registration
+        // ==========================================
+        async function register() {
+            var firstName = document.getElementById('regFirstName').value.trim();
+            var lastName = document.getElementById('regLastName').value.trim();
+            var email = document.getElementById('regEmail').value.trim();
+            var phone = document.getElementById('regPhone').value.trim();
+            var password = document.getElementById('regPassword').value;
+            var confirmPassword = document.getElementById('regConfirmPassword').value;
+
+            document.querySelectorAll('.error-text').forEach(function(el) { el.classList.remove('show'); });
+            document.querySelectorAll('.form-group input').forEach(function(el) { el.classList.remove('error'); });
+
+            var hasError = false;
+
+            if (!firstName) {
+                document.getElementById('regFirstName').classList.add('error');
+                hasError = true;
+            }
+
+            if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                document.getElementById('regEmail').classList.add('error');
+                document.getElementById('regEmailError').classList.add('show');
+                hasError = true;
+            }
+
+            if (!phone || !/^\d{10}$/.test(phone)) {
+                document.getElementById('regPhone').classList.add('error');
+                document.getElementById('regPhoneError').classList.add('show');
+                hasError = true;
+            }
+
+            var pwErrors = validatePassword(password);
+            if (pwErrors.length > 0) {
+                document.getElementById('regPassword').classList.add('error');
+                document.getElementById('regPasswordError').textContent = '❌ ' + pwErrors[0];
+                document.getElementById('regPasswordError').classList.add('show');
+                hasError = true;
+            }
+
+            if (password !== confirmPassword || !confirmPassword) {
+                document.getElementById('regConfirmPassword').classList.add('error');
+                document.getElementById('regConfirmError').classList.add('show');
+                hasError = true;
+            }
+
+            if (hasError) {
+                showToast('Please fix all errors before submitting', 'error');
+                return;
+            }
+
+            var btn = document.getElementById('registerBtn');
+            btn.disabled = true;
+            btn.textContent = 'Creating account...';
+
+            try {
+                var response = await fetch(API_URL + '/auth/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        firstName: firstName,
+                        lastName: lastName,
+                        email: email,
+                        phoneNumber: phone,
+                        password: password
+                    })
+                });
+
+                var data = await response.json();
+
+                if (data.success) {
+                    token = data.token;
+                    currentUser = data.user;
+                    localStorage.setItem('authToken', token);
+                    localStorage.setItem('user', JSON.stringify(currentUser));
+                    updateUI();
+                    closeModal('registerModal');
+                    showToast('Account created! Welcome to StepOut 🎉', 'success');
+                    setTimeout(function() { window.location.reload(); }, 1000);
+                } else {
+                    showToast(data.message || 'Registration failed', 'error');
+                }
+            } catch (error) {
+                console.error('Registration error:', error);
+                showToast('Cannot connect to server', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Create Account';
+            }
+        }
+
+        // ==========================================
+        // User Login
+        // ==========================================
+        async function login() {
+            var email = document.getElementById('loginEmail').value.trim();
+            var password = document.getElementById('loginPassword').value;
+
+            if (!email || !password) {
+                showToast('Please fill in all fields', 'error');
+                return;
+            }
+
+            var btn = document.getElementById('loginBtn');
+            btn.disabled = true;
+            btn.textContent = 'Signing in...';
+
+            try {
+                var response = await fetch(API_URL + '/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: email, password: password })
+                });
+
+                var data = await response.json();
+
+                if (data.success) {
+                    token = data.token;
+                    currentUser = data.user;
+                    localStorage.setItem('authToken', token);
+                    localStorage.setItem('user', JSON.stringify(currentUser));
+                    updateUI();
+                    closeModal('loginModal');
+                    showToast('Welcome back! 🎉', 'success');
+                    setTimeout(function() { window.location.reload(); }, 500);
+                } else {
+                    showToast(data.message || 'Login failed', 'error');
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                showToast('Cannot connect to server', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Sign In';
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('authToken');
+            localStorage.removeItem('user');
+            token = null;
+            currentUser = null;
+            updateUI();
+            showToast('Logged out successfully', 'success');
+            window.location.reload();
+        }
+
+        // ==========================================
+        // Modal Controls
+        // ==========================================
+        function openModal(id) {
+            document.getElementById(id).classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        function switchModal(from, to) {
+            closeModal(from);
+            setTimeout(function() { openModal(to); }, 200);
+        }
+
+        document.querySelectorAll('.modal-overlay').forEach(function(overlay) {
+            overlay.addEventListener('click', function(e) {
+                if (e.target === overlay) {
+                    overlay.classList.remove('open');
+                    document.body.style.overflow = '';
+                }
+            });
+        });
+
+        // ==========================================
+        // Tab Navigation
+        // ==========================================
+        function switchTab(tab, el) {
+            currentTab = tab;
+            
+            document.querySelectorAll('.category-tab').forEach(function(t) { t.classList.remove('active'); });
+            el.classList.add('active');
+
+            document.getElementById('eventsSection').style.display = tab === 'events' ? 'block' : 'none';
+            document.getElementById('diningSection').style.display = tab === 'dining' ? 'block' : 'none';
+            document.getElementById('marketplaceSection').style.display = tab === 'marketplace' ? 'block' : 'none';
+            
+            document.getElementById('subCategories').classList.toggle('show', tab === 'events');
+        }
+
+        // ==========================================
+        // Event Loading & Rendering
+        // ==========================================
+        async function loadEvents() {
+            try {
+                var response = await fetch(API_URL + '/events');
+                var data = await response.json();
+
+                if (data.success && data.data.length) {
+                    allEvents = data.data;
+                    filterEvents('all');
+                } else {
+                    document.getElementById('eventsGrid').innerHTML = `
+                        <div class="empty-state">
+                            <span class="icon">🎟️</span>
+                            <h3>No events yet</h3>
+                            <p>Check back soon for upcoming events in Indore!</p>
+                        </div>
+                    `;
+                    document.getElementById('eventCount').textContent = '';
+                }
+            } catch (error) {
+                console.error('Load events error:', error);
+                document.getElementById('eventsGrid').innerHTML = `
+                    <div class="empty-state">
+                        <span class="icon">⚠️</span>
+                        <h3>Failed to load events</h3>
+                        <p>Please refresh the page</p>
+                    </div>
+                `;
+            }
+        }
+
+        function filterEvents(category, el) {
+            currentCategory = category;
+            
+            if (el) {
+                document.querySelectorAll('.sub-cat').forEach(function(b) { b.classList.remove('active'); });
+                el.classList.add('active');
+            }
+
+            var filtered = allEvents;
+            if (category !== 'all') {
+                filtered = allEvents.filter(function(e) { return e.category_id === category; });
+            }
+
+            renderEvents(filtered);
+            document.getElementById('eventCount').textContent = filtered.length + ' events';
+        }
+
+        function renderEvents(events) {
+            var grid = document.getElementById('eventsGrid');
+
+            if (!events.length) {
+                grid.innerHTML = `
+                    <div class="empty-state">
+                        <span class="icon">🔍</span>
+                        <h3>No events found</h3>
+                        <p>Try selecting a different category</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = events.map(function(event) {
+                var img = (event.images && event.images[0]) || '';
+                var date = event.event_date ? new Date(event.event_date).toLocaleDateString('en-IN', {
+                    day: 'numeric', month: 'short', year: 'numeric'
+                }) : 'TBA';
+                var available = Math.max(0, (event.total_seats || 0) - (event.booked_seats || 0));
+                var isSoldOut = available <= 0;
+                var ageRestriction = event.category_id === 'comedy' ? (event.age_restriction || 'All Ages') : '';
+                var timeRange = event.event_end_time ? event.event_time + ' - ' + event.event_end_time : event.event_time || 'TBA';
+
+                var metaHtml = `
+                    <div class="event-meta"><i class="fas fa-calendar"></i> ${date}</div>
+                    <div class="event-meta"><i class="fas fa-clock"></i> ${timeRange}</div>
+                    ${event.duration ? '<div class="event-meta"><i class="fas fa-hourglass-half"></i> ' + event.duration + '</div>' : ''}
+                `;
+
+                if (event.category_id === 'comedy' && ageRestriction) {
+                    metaHtml += '<div class="event-meta"><i class="fas fa-id-card"></i> ' + ageRestriction + '</div>';
+                }
+
+                var badgeClass = isSoldOut ? 'sold-out' : '';
+                var badgeText = isSoldOut ? 'SOLD OUT' : 'Available';
+                var clickHandler = isSoldOut ? '' : 'onclick="openBooking(\'event\', \'' + event.event_id + '\')"';
+                var buttonHtml = isSoldOut 
+                    ? '<span style="color:var(--accent-2);font-weight:600;font-size:0.8rem;">Sold Out</span>' 
+                    : '<button class="btn btn-primary btn-sm" onclick="event.stopPropagation(); openBooking(\'event\', \'' + event.event_id + '\')"><i class="fas fa-ticket-alt"></i> Book</button>';
+
+                return `
+                    <div class="event-card" ${clickHandler} style="${isSoldOut ? 'opacity:0.8;' : ''}">
+                        <div class="event-image-wrap">
+                            <img class="event-image" src="${img || 'https://via.placeholder.com/400x200/18181b/333?text=Event'}" 
+                                 alt="${event.name}" 
+                                 onerror="this.style.display='none';this.parentElement.innerHTML='<div style=\\'width:100%;height:100%;background:linear-gradient(135deg,#1a1025,#0f1a1f);display:flex;align-items:center;justify-content:center;font-size:2rem;color:rgba(255,255,255,0.05);font-family:\\'Bebas Neue\\',sans-serif;letter-spacing:2px;\\'>STEPOUT</div>'">
+                            <span class="event-badge ${badgeClass}">
+                                ${badgeText}
+                            </span>
+                        </div>
+                        <div class="event-body">
+                            <div class="event-name">${event.name}</div>
+                            ${event.artist ? '<div class="event-meta"><i class="fas fa-microphone"></i> ' + event.artist + '</div>' : ''}
+                            ${metaHtml}
+                            ${event.location ? '<div class="event-meta"><i class="fas fa-map-marker-alt"></i> ' + event.location + '</div>' : ''}
+                            <div class="event-footer">
+                                <div class="event-price">${event.price ? '₹' + Number(event.price).toLocaleString('en-IN') : 'Free'}</div>
+                                ${buttonHtml}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ==========================================
+        // Restaurant Loading & Rendering
+        // ==========================================
+        async function loadRestaurants() {
+            try {
+                var response = await fetch(API_URL + '/restaurants');
+                var data = await response.json();
+
+                if (data.success && data.data.length) {
+                    allRestaurants = data.data;
+                    renderRestaurants(allRestaurants);
+                    document.getElementById('restaurantCount').textContent = allRestaurants.length + ' restaurants';
+                } else {
+                    document.getElementById('restaurantsGrid').innerHTML = `
+                        <div class="empty-state">
+                            <span class="icon">🍽️</span>
+                            <h3>No restaurants yet</h3>
+                            <p>Check back soon!</p>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error('Load restaurants error:', error);
+                document.getElementById('restaurantsGrid').innerHTML = `
+                    <div class="empty-state">
+                        <span class="icon">⚠️</span>
+                        <h3>Failed to load restaurants</h3>
+                        <p>Please refresh the page</p>
+                    </div>
+                `;
+            }
+        }
+
+        function renderRestaurants(restaurants) {
+            var grid = document.getElementById('restaurantsGrid');
+
+            if (!restaurants.length) {
+                grid.innerHTML = `
+                    <div class="empty-state">
+                        <span class="icon">🔍</span>
+                        <h3>No restaurants found</h3>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = restaurants.map(function(r) {
+                var img = (r.images && r.images[0]) || '';
+                var vegType = r.veg_type || 'Pure Veg';
+                var vegIcon = vegType === 'Pure Veg' ? '🥬' : vegType === 'Non-Veg' ? '🍗' : '🥬🍗';
+                
+                return `
+                    <div class="restaurant-card" onclick="openBooking('restaurant', '${r.restaurant_id}')">
+                        <div class="restaurant-image-wrap">
+                            <img class="restaurant-image" src="${img || 'https://via.placeholder.com/200x200/18181b/333?text=🍽️'}" 
+                                 alt="${r.name}" 
+                                 style="object-fit:cover; width:100%; height:100%; object-position:center;"
+                                 onerror="this.style.display='none';this.parentElement.innerHTML='<div style=\\'width:100%;height:100%;background:linear-gradient(135deg,#1a1025,#0f1a1f);display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:rgba(255,255,255,0.05);font-family:\\'Bebas Neue\\',sans-serif;letter-spacing:2px;\\'>STEPOUT</div>'">
+                        </div>
+                        <div class="restaurant-body">
+                            <div>
+                                <div class="restaurant-name">${r.name}</div>
+                                <span class="restaurant-veg">${vegIcon} ${vegType}</span>
+                                <div class="restaurant-meta"><i class="fas fa-map-marker-alt"></i> 📍 ${r.address || 'Indore'}</div>
+                                ${r.open_time ? '<div class="restaurant-meta"><i class="fas fa-clock"></i> ' + r.open_time + ' - ' + (r.close_time || 'Late') + '</div>' : ''}
+                                ${r.discount ? '<div class="restaurant-meta"><i class="fas fa-tag"></i> ' + r.discount + '% off</div>' : ''}
+                            </div>
+                            <div style="display:flex; align-items:center; justify-content:space-between; margin-top:12px;">
+                                <span style="color:var(--text-muted); font-size:0.8rem;">${r.contact_number || '—'}</span>
+                                <button class="btn btn-primary btn-sm" onclick="event.stopPropagation(); openBooking('restaurant', '${r.restaurant_id}')">
+                                    <i class="fas fa-utensils"></i> Reserve
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ==========================================
+        // Marketplace Loading & Rendering
+        // ==========================================
+        async function loadMarketplace() {
+            try {
+                var response = await fetch(API_URL + '/marketplace');
+                var data = await response.json();
+
+                if (data.success && data.data.length) {
+                    allMarketplace = data.data;
+                    renderMarketplace(allMarketplace);
+                } else {
+                    document.getElementById('marketplaceGrid').innerHTML = `
+                        <div class="empty-state">
+                            <span class="icon">🏷️</span>
+                            <h3>No resale tickets available</h3>
+                            <p>Be the first to list a ticket! <a href="/profile" style="color:var(--accent);">Apply to become a seller →</a></p>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error('Load marketplace error:', error);
+                document.getElementById('marketplaceGrid').innerHTML = `
+                    <div class="empty-state">
+                        <span class="icon">⚠️</span>
+                        <h3>Failed to load marketplace</h3>
+                        <p>Please refresh the page</p>
+                    </div>
+                `;
+            }
+        }
+
+        function renderMarketplace(listings) {
+            var grid = document.getElementById('marketplaceGrid');
+
+            if (!listings.length) {
+                grid.innerHTML = `
+                    <div class="empty-state">
+                        <span class="icon">🔍</span>
+                        <h3>No tickets available</h3>
+                        <p>Check back later or <a href="/profile" style="color:var(--accent);">list your tickets</a></p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = listings.map(function(l) {
+                var isSold = l.status === 'sold';
+                var date = l.event_date ? new Date(l.event_date).toLocaleDateString('en-IN', {
+                    day: 'numeric', month: 'short', year: 'numeric'
+                }) : 'TBA';
+                var buyerPays = Number(l.selling_price || 0) + Number(l.platform_fee || 40);
+                var sellerName = l.seller_name || 'Seller';
+                var sellerContact = l.seller_contact || 'Not provided';
+                var ticketId = l.ticket_id || l.id;
+
+                return `
+                    <div class="marketplace-card" onclick="${isSold ? '' : "openPurchaseModal('" + ticketId + "')"}" style="cursor:${isSold ? 'default' : 'pointer'};">
+                        <div class="marketplace-image-wrap">
+                            ${l.event_image ? '<img class="marketplace-image" src="' + l.event_image + '" alt="' + l.event_name + '" onerror="this.style.display=\'none\';this.parentElement.querySelector(\'.fallback-icon\').style.display=\'block\';">' : ''}
+                            <span class="fallback-icon" style="display:${l.event_image ? 'none' : 'block'};">🎟️</span>
+                            <span class="marketplace-badge ${isSold ? 'sold' : ''}">
+                                ${isSold ? 'SOLD' : 'Available'}
+                            </span>
+                        </div>
+                        <div class="marketplace-body">
+                            <div class="marketplace-event">${l.event_name || 'Event'}</div>
+                            <div class="marketplace-meta"><i class="fas fa-calendar"></i> ${date}</div>
+                            ${l.event_location ? '<div class="marketplace-meta"><i class="fas fa-map-marker-alt"></i> ' + l.event_location + '</div>' : ''}
+                            <div class="marketplace-meta"><i class="fas fa-layer-group"></i> ${l.quantity_available} ticket${l.quantity_available > 1 ? 's' : ''} available</div>
+                            <div class="marketplace-seller">
+                                <i class="fas fa-user"></i> ${sellerName} 
+                                <i class="fas fa-phone" style="margin-left:10px;"></i> ${sellerContact}
+                            </div>
+                            <div class="marketplace-prices">
+                                <span class="marketplace-original-price">₹${Number(l.original_price || 0).toLocaleString('en-IN')}</span>
+                                <span class="marketplace-selling-price">₹${Number(l.selling_price || 0).toLocaleString('en-IN')}</span>
+                            </div>
+                            <div style="font-size:0.65rem; color:var(--text-muted);">+ ₹${Number(l.platform_fee || 40).toLocaleString('en-IN')} platform fee</div>
+                            <div class="marketplace-footer">
+                                <span style="font-size:0.85rem; font-weight:700; color:var(--accent);">₹${Number(buyerPays).toLocaleString('en-IN')}</span>
+                                <button class="btn btn-primary btn-sm" onclick="event.stopPropagation(); ${isSold ? '' : "openPurchaseModal('" + ticketId + "')"}" ${isSold ? 'disabled style="opacity:0.4;cursor:not-allowed;"' : ''}>
+                                    ${isSold ? 'Sold' : 'Buy'}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ==========================================
+        // Purchase Modal
+        // ==========================================
+        function openPurchaseModal(ticketId) {
+            console.log('Opening purchase modal for ticket:', ticketId);
+            
+            if (!token) {
+                showToast('Please login first', 'error');
+                openModal('loginModal');
+                return;
+            }
+            
+            var listing = allMarketplace.find(function(l) {
+                var id = l.ticket_id || l.id;
+                return id === ticketId;
+            });
+            
+            console.log('Listing found:', listing);
+            
+            if (!listing) {
+                showToast('Listing not found. Please refresh the page.', 'error');
+                return;
+            }
+            
+            if (listing.status === 'sold') {
+                showToast('This ticket is already sold', 'error');
+                return;
+            }
+            
+            var container = document.getElementById('purchaseContent');
+            var pricePerTicket = Number(listing.selling_price) || 0;
+            var platformFee = Number(listing.platform_fee) || 40;
+            var maxQty = Math.min(Number(listing.quantity_available) || 1, 5);
+            
+            container.innerHTML = `
+                <div style="background:var(--bg-input); border-radius:12px; padding:16px; margin-bottom:16px;">
+                    <div style="font-weight:600; font-size:1.1rem;">${listing.event_name || 'Event'}</div>
+                    <div style="font-size:0.85rem; color:var(--text-secondary);">
+                        <span>${listing.event_date ? new Date(listing.event_date).toLocaleDateString('en-IN', {day:'numeric', month:'short', year:'numeric'}) : 'TBA'}</span>
+                        <span style="margin-left:12px;">👤 Seller: ${listing.seller_name || 'Seller'}</span>
+                    </div>
+                    <div style="display:flex; gap:16px; margin-top:8px; font-size:0.85rem;">
+                        <span style="color:var(--text-muted); text-decoration:line-through;">₹${Number(listing.original_price || 0).toLocaleString('en-IN')}</span>
+                        <span style="color:var(--accent); font-weight:600;">₹${Number(pricePerTicket).toLocaleString('en-IN')}</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Number of Tickets</label>
+                    <div style="display:flex; align-items:center; border:1px solid var(--border-color); border-radius:10px; overflow:hidden; width:fit-content;">
+                        <button onclick="changePurchaseQty(-1, ${maxQty})" style="width:40px;height:40px;background:var(--bg-input);border:none;color:var(--text-primary);font-size:1.2rem;cursor:pointer;">−</button>
+                        <input type="number" id="purchaseQty" value="1" min="1" max="${maxQty}" 
+                               style="width:60px;height:40px;background:var(--bg-primary);border:none;border-left:1px solid var(--border-color);border-right:1px solid var(--border-color);color:var(--text-primary);text-align:center;font-size:1rem;font-weight:700;outline:none;" 
+                               oninput="updatePurchaseTotal(${pricePerTicket}, ${platformFee})">
+                        <button onclick="changePurchaseQty(1, ${maxQty})" style="width:40px;height:40px;background:var(--bg-input);border:none;color:var(--text-primary);font-size:1.2rem;cursor:pointer;">+</button>
+                    </div>
+                    <div style="font-size:0.7rem; color:var(--text-muted); margin-top:4px;">Available: ${listing.quantity_available} tickets</div>
+                </div>
+
+                <div style="background:var(--bg-input); border:1px solid var(--border-color); border-radius:10px; padding:14px 16px; margin-bottom:16px;">
+                    <div style="display:flex; justify-content:space-between; font-size:0.85rem; padding:4px 0;">
+                        <span style="color:var(--text-secondary);">Ticket price</span>
+                        <span id="purchasePriceTotal">₹${Number(pricePerTicket).toLocaleString('en-IN')}</span>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; font-size:0.85rem; padding:4px 0;">
+                        <span style="color:var(--text-secondary);">Platform fee</span>
+                        <span id="purchaseFeeTotal" style="color:var(--accent-2);">+ ₹${Number(platformFee).toLocaleString('en-IN')}</span>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; font-size:1rem; padding-top:8px; border-top:2px solid var(--accent); margin-top:4px;">
+                        <span style="font-weight:700; color:var(--accent);">Total Amount</span>
+                        <span style="font-weight:700; color:var(--accent); font-size:1.2rem;" id="purchaseGrandTotal">₹${Number(pricePerTicket + platformFee).toLocaleString('en-IN')}</span>
+                    </div>
+                    <div style="font-size:0.7rem; color:var(--text-muted); text-align:right; margin-top:4px;">
+                        Includes ₹${Number(platformFee).toLocaleString('en-IN')} platform fee
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Payment Method</label>
+                    <select id="purchasePaymentMethod" style="width:100%;background:var(--bg-input);border:1px solid var(--border-color);border-radius:10px;padding:12px 16px;color:var(--text-primary);font-family:'Outfit',sans-serif;font-size:0.9rem;outline:none;">
+                        <option value="upi">📱 UPI (GPay, PhonePe, Paytm)</option>
+                        <option value="card">💳 Credit/Debit Card</option>
+                        <option value="netbanking">🏦 Net Banking</option>
+                        <option value="wallet">👛 Wallet</option>
+                    </select>
+                </div>
+
+                <div style="display:flex; gap:10px;">
+                    <button class="btn btn-primary" onclick="confirmPurchase('${ticketId}')" id="purchaseBtn" style="flex:2; justify-content:center;">
+                        <i class="fas fa-lock"></i> Pay Now
+                    </button>
+                    <button class="btn btn-secondary" onclick="closeModal('purchaseModal')" style="flex:1; justify-content:center;">Cancel</button>
+                </div>
+            `;
+
+            openModal('purchaseModal');
+        }
+
+        function changePurchaseQty(delta, maxQty) {
+            var input = document.getElementById('purchaseQty');
+            var current = parseInt(input.value) || 1;
+            var newVal = Math.max(1, Math.min(maxQty, current + delta));
+            input.value = newVal;
+            var priceText = document.getElementById('purchasePriceTotal').textContent.replace(/[₹,]/g, '');
+            var feeText = document.getElementById('purchaseFeeTotal').textContent.replace(/[₹,+\s]/g, '');
+            var pricePerTicket = parseInt(priceText) || 0;
+            var platformFee = parseInt(feeText) || 40;
+            updatePurchaseTotal(pricePerTicket, platformFee);
+        }
+
+        function updatePurchaseTotal(pricePerTicket, platformFee) {
+            var qty = parseInt(document.getElementById('purchaseQty').value) || 1;
+            var totalPrice = Number(pricePerTicket) * qty;
+            var totalWithFee = totalPrice + Number(platformFee);
+            
+            document.getElementById('purchasePriceTotal').textContent = '₹' + Number(totalPrice).toLocaleString('en-IN');
+            document.getElementById('purchaseFeeTotal').textContent = '+ ₹' + Number(platformFee).toLocaleString('en-IN');
+            document.getElementById('purchaseGrandTotal').textContent = '₹' + Number(totalWithFee).toLocaleString('en-IN');
+        }
+
+        // ==========================================
+        // Confirm Purchase
+        // ==========================================
+        async function confirmPurchase(ticketId) {
+            var qty = parseInt(document.getElementById('purchaseQty').value) || 1;
+            var paymentMethod = document.getElementById('purchasePaymentMethod').value;
+            
+            var btn = document.getElementById('purchaseBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner"></span> Processing...';
+            
+            try {
+                var response = await fetch(API_URL + '/marketplace/' + ticketId + '/buy', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        Authorization: 'Bearer ' + token
+                    },
+                    body: JSON.stringify({
+                        quantity_purchased: qty,
+                        payment_method: paymentMethod
+                    })
+                });
+                
+                var data = await response.json();
+                console.log('Purchase response:', data);
+                
+                if (data.success) {
+                    closeModal('purchaseModal');
+                    showToast('✅ Purchase confirmed! Transaction ID: ' + data.transaction_id, 'success');
+                    loadMarketplace();
+                } else {
+                    showToast(data.message || 'Purchase failed', 'error');
+                }
+            } catch (error) {
+                console.error('Purchase error:', error);
+                showToast('Server error. Please try again.', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-lock"></i> Pay Now';
+            }
+        }
+
+        // ==========================================
+        // Booking System
+        // ==========================================
+        function openBooking(type, id) {
+            if (!token) {
+                openModal('loginModal');
+                return;
+            }
+
+            var event = allEvents.find(function(e) { return e.event_id === id; });
+            var restaurant = allRestaurants.find(function(r) { return r.restaurant_id === id; });
+
+            if (type === 'event' && event) {
+                var available = (event.total_seats || 0) - (event.booked_seats || 0);
+                if (available <= 0) {
+                    showToast('Sorry, this event is sold out!', 'error');
+                    return;
+                }
+                
+                var eventDate = event.event_date ? new Date(event.event_date) : new Date();
+                var formattedDate = eventDate.toISOString().split('T')[0];
+                var displayDate = eventDate.toLocaleDateString('en-IN', {
+                    day: 'numeric', month: 'long', year: 'numeric'
+                });
+                
+                var timeRange = event.event_end_time ? event.event_time + ' - ' + event.event_end_time : event.event_time || 'TBA';
+                
+                bookingData = {
+                    type: 'event',
+                    id: event.event_id,
+                    name: event.name,
+                    price: event.price || 0,
+                    quantity: 1,
+                    maxQuantity: Math.min(5, available),
+                    date: formattedDate,
+                    displayDate: displayDate,
+                    time: timeRange,
+                    duration: event.duration || '',
+                    total: (event.price || 0) + 15,
+                    available: available,
+                    ageRestriction: event.age_restriction || '',
+                    category: event.category_id
+                };
+                document.getElementById('bookingModalTitle').textContent = 'Book Tickets';
+                document.getElementById('bookingModalSub').textContent = 'Book up to ' + bookingData.maxQuantity + ' tickets for ' + event.name;
+            } else if (type === 'restaurant' && restaurant) {
+                var today = new Date();
+                var formattedDate = today.toISOString().split('T')[0];
+                var displayDate = today.toLocaleDateString('en-IN', {
+                    day: 'numeric', month: 'long', year: 'numeric'
+                });
+                
+                bookingData = {
+                    type: 'restaurant',
+                    id: restaurant.restaurant_id,
+                    name: restaurant.name,
+                    price: 0,
+                    quantity: 1,
+                    maxQuantity: 20,
+                    date: formattedDate,
+                    displayDate: displayDate,
+                    time: '19:00',
+                    total: 0,
+                    available: 20,
+                    bookingFee: 30
+                };
+                document.getElementById('bookingModalTitle').textContent = 'Reserve Table';
+                document.getElementById('bookingModalSub').textContent = 'Reserve a table at ' + restaurant.name;
+            } else {
+                showToast('Item not found', 'error');
+                return;
+            }
+
+            renderBookingForm();
+            openModal('bookingModal');
+        }
+
+            function renderBookingForm() {
+            var container = document.getElementById('bookingContent');
+            
+            var dateHtml = '';
+            var timeHtml = '';
+            var priceHtml = '';
+            var ageHtml = '';
+
+            if (bookingData.type === 'event') {
+                dateHtml = `
+                    <div class="form-group">
+                        <label>Event Date</label>
+                        <input type="text" value="${bookingData.displayDate || bookingData.date}" disabled style="opacity:0.7; cursor:not-allowed; background:var(--bg-input);">
+                    </div>
+                `;
+                timeHtml = `
+                    <div class="form-group">
+                        <label>Event Time</label>
+                        <input type="text" value="${bookingData.time || 'TBA'}" disabled style="opacity:0.7; cursor:not-allowed; background:var(--bg-input);">
+                    </div>
+                    ${bookingData.duration ? '<div class="form-group"><label>Duration</label><input type="text" value="' + bookingData.duration + '" disabled style="opacity:0.7; cursor:not-allowed; background:var(--bg-input);"></div>' : ''}
+                `;
+                
+                if (bookingData.category === 'comedy' && bookingData.ageRestriction) {
+                    ageHtml = `
+                        <div style="background:rgba(232,245,58,0.05); border:1px solid rgba(232,245,58,0.1); border-radius:8px; padding:10px 14px; margin-bottom:16px; font-size:0.85rem;">
+                            <i class="fas fa-id-card" style="color:var(--accent); margin-right:8px;"></i>
+                            Age Restriction: <strong>${bookingData.ageRestriction}</strong>
+                        </div>
+                    `;
+                }
+                
+                priceHtml = `
+                    <div class="booking-detail">
+                        <div class="row"><span class="label">Ticket price per ticket</span><span class="value accent">₹${Number(bookingData.price).toLocaleString('en-IN')}</span></div>
+                        <div class="row"><span class="label">Platform fee (₹15 per ticket)</span><span class="value">₹15</span></div>
+                        <div class="row"><span class="label">Available seats</span><span class="value">${bookingData.available}</span></div>
+                    </div>
+                `;
+            } else {
+                var today = new Date().toISOString().split('T')[0];
+                dateHtml = `
+                    <div class="form-group">
+                        <label>Reservation Date *</label>
+                        <input type="date" id="bookingDate" value="${today}" min="${today}">
+                    </div>
+                `;
+                timeHtml = `
+                    <div class="form-group">
+                        <label>Reservation Time *</label>
+                        <select id="bookingTime">
+                            <option value="12:00">12:00 PM</option>
+                            <option value="12:30">12:30 PM</option>
+                            <option value="13:00">1:00 PM</option>
+                            <option value="13:30">1:30 PM</option>
+                            <option value="14:00">2:00 PM</option>
+                            <option value="14:30">2:30 PM</option>
+                            <option value="18:00">6:00 PM</option>
+                            <option value="18:30">6:30 PM</option>
+                            <option value="19:00" selected>7:00 PM</option>
+                            <option value="19:30">7:30 PM</option>
+                            <option value="20:00">8:00 PM</option>
+                            <option value="20:30">8:30 PM</option>
+                            <option value="21:00">9:00 PM</option>
+                            <option value="21:30">9:30 PM</option>
+                            <option value="22:00">10:00 PM</option>
+                        </select>
+                    </div>
+                `;
+                priceHtml = `
+                    <div class="booking-detail">
+                        <div class="row"><span class="label">Booking Fee</span><span class="value accent">₹${Number(bookingData.bookingFee || 30).toLocaleString('en-IN')}</span></div>
+                    </div>
+                `;
+            }
+
+            container.innerHTML = `
+                ${ageHtml}
+                <div class="form-group">
+                    <label>${bookingData.type === 'event' ? 'Number of Tickets' : 'Number of Guests'} *</label>
+                    <div style="display:flex; align-items:center; border:1px solid var(--border-color); border-radius:10px; overflow:hidden; width:fit-content;">
+                        <button onclick="changeQuantity(-1)" style="width:40px;height:40px;background:var(--bg-input);border:none;color:var(--text-primary);font-size:1.2rem;cursor:pointer;">−</button>
+                        <input type="number" id="bookingQuantity" value="1" min="1" max="${bookingData.maxQuantity}" 
+                               style="width:60px;height:40px;background:var(--bg-primary);border:none;border-left:1px solid var(--border-color);border-right:1px solid var(--border-color);color:var(--text-primary);text-align:center;font-size:1rem;font-weight:700;outline:none;">
+                        <button onclick="changeQuantity(1)" style="width:40px;height:40px;background:var(--bg-input);border:none;color:var(--text-primary);font-size:1.2rem;cursor:pointer;">+</button>
+                    </div>
+                    <div style="font-size:0.7rem; color:var(--text-muted); margin-top:4px;">Maximum ${bookingData.maxQuantity}</div>
+                </div>
+
+                <div class="form-row">
+                    ${dateHtml}
+                    ${timeHtml}
+                </div>
+
+                ${priceHtml}
+
+                <div style="background:var(--bg-input);border:1px solid var(--border-color);border-radius:12px;padding:16px 20px;margin-top:16px;">
+                    <div style="display:flex;justify-content:space-between;font-size:0.95rem;align-items:flex-start;">
+                        <span style="color:var(--text-secondary);">Total Amount</span>
+                        <div style="text-align:right;">
+                            <span style="font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--accent);" id="bookingTotal">
+                                ₹${bookingData.type === 'event' ? Number(Number(bookingData.price) + 15).toLocaleString('en-IN') : Number(bookingData.bookingFee || 30).toLocaleString('en-IN')}
+                            </span>
+                            <div id="bookingTotalBreakdown" style="font-size:0.7rem; color:var(--text-muted); margin-top:2px;"></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('bookingQuantity').addEventListener('change', updateBookingTotal);
+            document.getElementById('bookingQuantity').addEventListener('input', updateBookingTotal);
+            updateBookingTotal();
+        }
+
+        function changeQuantity(delta) {
+            var input = document.getElementById('bookingQuantity');
+            var current = parseInt(input.value) || 1;
+            var max = parseInt(input.max) || bookingData.maxQuantity;
+            var newVal = Math.max(1, Math.min(max, current + delta));
+            input.value = newVal;
+            updateBookingTotal();
+        }
+
+            function updateBookingTotal() {
+            var qty = parseInt(document.getElementById('bookingQuantity').value) || 1;
+            bookingData.quantity = qty;
+            
+            if (bookingData.type === 'event') {
+                var ticketSubtotal = Number(bookingData.price) * qty;
+                var platformFee = 15 * qty;
+                bookingData.total = ticketSubtotal + platformFee;
+                
+                var totalEl = document.getElementById('bookingTotal');
+                totalEl.textContent = '₹' + Number(bookingData.total).toLocaleString('en-IN');
+                
+                var breakdownEl = document.getElementById('bookingTotalBreakdown');
+                if (breakdownEl) {
+                    breakdownEl.textContent = '₹' + Number(ticketSubtotal).toLocaleString('en-IN') + ' tickets + ₹' + platformFee + ' fee (₹15/ticket)';
+                }
+            } else {
+                bookingData.total = (bookingData.bookingFee || 30) * qty;
+                document.getElementById('bookingTotal').textContent = '₹' + Number(bookingData.total).toLocaleString('en-IN');
+            }
+        }
+
+            function proceedToPayment() {
+            var qty = parseInt(document.getElementById('bookingQuantity').value) || 1;
+            
+            if (qty < 1) {
+                showToast('Please select at least 1', 'error');
+                return;
+            }
+
+            if (bookingData.type === 'event' && qty > 5) {
+                showToast('Maximum 5 tickets per booking', 'error');
+                return;
+            }
+
+            bookingData.quantity = qty;
+            if (bookingData.type === 'event') {
+                var ticketSubtotal = Number(bookingData.price) * qty;
+                var platformFee = 15 * qty;
+                bookingData.total = ticketSubtotal + platformFee;
+            } else {
+                bookingData.total = (bookingData.bookingFee || 30) * qty;
+            }
+
+            if (bookingData.type === 'restaurant') {
+                bookingData.date = document.getElementById('bookingDate')?.value || new Date().toISOString().split('T')[0];
+                bookingData.time = document.getElementById('bookingTime')?.value || '19:00';
+            }
+
+            closeModal('bookingModal');
+            setTimeout(function() {
+                openPayment(bookingData);
+            }, 300);
+        }
+
+            function openPayment(data) {
+            pendingBooking = data;
+            
+            var summary = document.getElementById('paymentSummary');
+            
+            if (data.type === 'event') {
+                var ticketSubtotal = Number(data.price) * data.quantity;
+                var platformFee = 15 * data.quantity;
+                summary.innerHTML = `
+                    <div style="display:flex;justify-content:space-between;padding:4px 0;">
+                        <span style="color:var(--text-secondary);">Event</span>
+                        <span>${data.name}</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;padding:4px 0;">
+                        <span style="color:var(--text-secondary);">Quantity</span>
+                        <span>${data.quantity} ticket${data.quantity > 1 ? 's' : ''}</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;padding:4px 0;">
+                        <span style="color:var(--text-secondary);">Ticket price</span>
+                        <span>₹${Number(ticketSubtotal).toLocaleString('en-IN')}</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;padding:4px 0;">
+                        <span style="color:var(--text-secondary);">Platform fee (₹15/ticket)</span>
+                        <span style="color:var(--accent-2);">+ ₹${platformFee}</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--border-color);margin-top:4px;">
+                        <span style="color:var(--text-secondary);">Total Amount</span>
+                        <span style="font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--accent);">₹${Number(data.total).toLocaleString('en-IN')}</span>
+                    </div>
+                `;
+            } else {
+                summary.innerHTML = `
+                    <div style="display:flex;justify-content:space-between;padding:4px 0;">
+                        <span style="color:var(--text-secondary);">Restaurant</span>
+                        <span>${data.name}</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;padding:4px 0;">
+                        <span style="color:var(--text-secondary);">Guests</span>
+                        <span>${data.quantity}</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;padding:4px 0;">
+                        <span style="color:var(--text-secondary);">Booking fee (₹30/seat)</span>
+                        <span>₹${Number(data.total).toLocaleString('en-IN')}</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--border-color);margin-top:4px;">
+                        <span style="color:var(--text-secondary);">Total Amount</span>
+                        <span style="font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--accent);">₹${Number(data.total).toLocaleString('en-IN')}</span>
+                    </div>
+                `;
+            }
+            
+            openModal('paymentModal');
+        }
+
+        async function processPayment() {
+            var btn = document.getElementById('paymentBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner"></span> Processing...';
+            
+            try {
+                var payload = {
+                    quantity: pendingBooking.quantity,
+                    booking_date: pendingBooking.date || new Date().toISOString().split('T')[0],
+                    booking_time: pendingBooking.time || null,
+                    payment_method: document.getElementById('paymentMethod').value
+                };
+
+                if (pendingBooking.type === 'event') {
+                    payload.event_id = pendingBooking.id;
+                } else {
+                    payload.restaurant_id = pendingBooking.id;
+                }
+
+                var response = await fetch(API_URL + '/bookings', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        Authorization: 'Bearer ' + token
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                var data = await response.json();
+
+                if (data.success) {
+                    closeModal('paymentModal');
+                    showToast('✅ Booking confirmed! ID: ' + data.booking_id, 'success');
+                    loadEvents();
+                } else {
+                    showToast(data.message || 'Booking failed', 'error');
+                }
+            } catch (error) {
+                console.error('Payment error:', error);
+                showToast('Server error. Please try again.', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-lock"></i> Pay Now';
+            }
+        }
+
+        // ==========================================
+        // List Ticket - C2C Seller
+        // ==========================================
+        async function openListTicketModal() {
+            if (!token) {
+                openModal('loginModal');
+                return;
+            }
+
+            try {
+                var response = await fetch(API_URL + '/auth/seller/status', {
+                    headers: { Authorization: 'Bearer ' + token }
+                });
+                var data = await response.json();
+
+                if (!data.success) {
+                    showToast('Could not verify seller status', 'error');
+                    return;
+                }
+
+                if (!data.is_seller) {
+                    showToast('You need to become a seller first. Redirecting to profile...', 'error');
+                    setTimeout(function() {
+                        window.location.href = '/profile';
+                    }, 1500);
+                    return;
+                }
+
+                if (data.seller_status === 'pending') {
+                    showToast('Your seller application is pending admin approval.', 'error');
+                    return;
+                }
+
+                if (data.seller_status === 'rejected') {
+                    showToast('Your seller application was rejected. Please reapply from profile.', 'error');
+                    setTimeout(function() {
+                        window.location.href = '/profile';
+                    }, 1500);
+                    return;
+                }
+
+                if (data.is_seller && data.seller_status === 'approved') {
+                    loadEligibleEvents();
+                    openModal('listTicketModal');
+                }
+
+            } catch (error) {
+                console.error('Seller status check error:', error);
+                showToast('Server error. Please try again.', 'error');
+            }
+        }
+
+        async function loadEligibleEvents() {
+            var container = document.getElementById('listTicketContent');
+            container.innerHTML = '<div class="empty-state"><span class="spinner"></span><p style="margin-top:12px;">Loading eligible events...</p></div>';
+
+            try {
+                var response = await fetch(API_URL + '/marketplace/eligible-listings', {
+                    headers: { Authorization: 'Bearer ' + token }
+                });
+                var data = await response.json();
+
+                if (!data.success) {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <span class="icon">⚠️</span>
+                            <h3>${data.message || 'Could not load eligible events'}</h3>
+                        </div>
+                    `;
+                    return;
+                }
+
+                var events = data.data || [];
+
+                if (!events.length) {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <span class="icon">🎟️</span>
+                            <h3>No events available to list</h3>
+                            <p>You can only list tickets for events that are <strong>sold out</strong> and you have purchased tickets for.</p>
+                            <p style="font-size:0.8rem; color:var(--text-muted); margin-top:8px;">Book tickets for events and wait for them to sell out to list them here.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                container.innerHTML = events.map(function(event) {
+                    var img = (event.images && event.images[0]) || '';
+                    var date = event.event_date ? new Date(event.event_date).toLocaleDateString('en-IN', {
+                        day: 'numeric', month: 'short', year: 'numeric'
+                    }) : 'TBA';
+                    var userTickets = event.user_ticket_count || 1;
+                    var maxListable = Math.min(5, userTickets);
+
+                    return `
+                        <div style="background:var(--bg-input); border:1px solid var(--border-color); border-radius:12px; padding:16px 20px; margin-bottom:12px;">
+                            <div style="display:flex; gap:16px; align-items:flex-start; flex-wrap:wrap;">
+                                <div style="width:80px; height:80px; border-radius:8px; overflow:hidden; background:linear-gradient(135deg,#1a1025,#0f1a1f); flex-shrink:0;">
+                                    ${img ? '<img src="' + img + '" alt="' + event.name + '" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display=\'none\';">' : '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:2rem;">🎟️</div>'}
+                                </div>
+                                <div style="flex:1; min-width:200px;">
+                                    <div style="font-weight:600; font-size:1rem;">${event.name}</div>
+                                    <div style="font-size:0.8rem; color:var(--text-secondary);">
+                                        <span><i class="fas fa-calendar"></i> ${date}</span>
+                                        <span style="margin-left:12px;"><i class="fas fa-map-marker-alt"></i> ${event.location || 'Indore'}</span>
+                                    </div>
+                                    <div style="font-size:0.8rem; color:var(--text-secondary); margin-top:4px;">
+                                        <i class="fas fa-ticket-alt"></i> You have ${userTickets} ticket(s) remaining
+                                        <span style="color:var(--green); margin-left:8px;">✅ Sold Out!</span>
+                                    </div>
+                                    <div style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;">
+                                        Original price: ₹${Number(event.price || 0).toLocaleString('en-IN')}
+                                    </div>
+                                </div>
+                                <div style="flex-shrink:0;">
+                                    <button class="btn btn-primary btn-sm" onclick="showListingForm('${event.event_id}', '${event.name}', ${event.price || 0}, ${maxListable})">
+                                        <i class="fas fa-tag"></i> List Tickets
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+            } catch (error) {
+                console.error('Load eligible events error:', error);
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <span class="icon">⚠️</span>
+                        <h3>Failed to load eligible events</h3>
+                        <p>Please refresh the page and try again.</p>
+                    </div>
+                `;
+            }
+        }
+                function showListingForm(eventId, eventName, originalPrice, maxTickets) {
+            var container = document.getElementById('listTicketContent');
+            
+            container.innerHTML = `
+                <div style="background:rgba(232,245,58,0.04); border:1px solid rgba(232,245,58,0.1); border-radius:10px; padding:14px; margin-bottom:16px;">
+                    <div style="font-weight:600; font-size:1.1rem;">${eventName}</div>
+                    <div style="font-size:0.85rem; color:var(--text-secondary);">Original price: ₹${Number(originalPrice).toLocaleString('en-IN')}</div>
+                    <div style="font-size:0.85rem; color:var(--text-secondary);">Max tickets you can list: ${maxTickets}</div>
+                </div>
+
+                <div style="background:var(--bg-input); border:1px solid var(--border-color); border-radius:10px; padding:12px 16px; margin-bottom:16px; font-size:0.85rem; color:var(--text-secondary);">
+                    <i class="fas fa-info-circle" style="color:var(--accent);"></i>
+                    A one-time <strong style="color:var(--accent);">₹40 platform fee</strong> will be charged when you confirm the listing. This is non-refundable.
+                </div>
+
+                <div class="form-group">
+                    <label>Number of Tickets to Sell</label>
+                    <div style="display:flex; align-items:center; border:1px solid var(--border-color); border-radius:10px; overflow:hidden; width:fit-content;">
+                        <button onclick="changeListingQty(-1, ${maxTickets})" style="width:40px;height:40px;background:var(--bg-input);border:none;color:var(--text-primary);font-size:1.2rem;cursor:pointer;">−</button>
+                        <input type="number" id="listingQty" value="1" min="1" max="${maxTickets}" 
+                               style="width:60px;height:40px;background:var(--bg-primary);border:none;border-left:1px solid var(--border-color);border-right:1px solid var(--border-color);color:var(--text-primary);text-align:center;font-size:1rem;font-weight:700;outline:none;">
+                        <button onclick="changeListingQty(1, ${maxTickets})" style="width:40px;height:40px;background:var(--bg-input);border:none;color:var(--text-primary);font-size:1.2rem;cursor:pointer;">+</button>
+                    </div>
+                    <div style="font-size:0.7rem; color:var(--text-muted); margin-top:4px;">Maximum ${maxTickets} tickets</div>
+                </div>
+
+                <div class="form-group">
+                    <label>Your Selling Price (per ticket)</label>
+                    <div style="position:relative;">
+                        <span style="position:absolute; left:14px; top:50%; transform:translateY(-50%); color:var(--text-muted); font-weight:600;">₹</span>
+                        <input type="number" id="listingPrice" value="${Math.round(originalPrice * 0.9)}" min="1" max="${originalPrice}" 
+                               style="width:100%; background:var(--bg-input); border:1px solid var(--border-color); border-radius:10px; padding:12px 16px 12px 32px; color:var(--text-primary); font-family:'Outfit',sans-serif; font-size:0.9rem; outline:none;" 
+                               oninput="updateListingBreakdown(${originalPrice})">
+                    </div>
+                    <div style="font-size:0.75rem; color:var(--text-secondary); margin-top:4px;">
+                        <i class="fas fa-info-circle"></i> You can set listing price less than or equal to original price (₹${Number(originalPrice).toLocaleString('en-IN')})
+                    </div>
+                    <div id="listingPriceError" style="font-size:0.75rem; color:var(--accent-2); margin-top:4px; display:none;">
+                        ❌ Selling price cannot exceed original price
+                    </div>
+                </div>
+
+                <div style="background:var(--bg-input); border:1px solid var(--border-color); border-radius:10px; padding:14px 16px; margin-bottom:16px;">
+                    <div style="font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--text-muted); margin-bottom:8px;">💰 Price Breakdown</div>
+                    <div style="display:flex; justify-content:space-between; font-size:0.85rem; padding:4px 0;">
+                        <span style="color:var(--text-secondary);">Selling price per ticket</span>
+                        <span id="listBreakSellPrice">₹0</span>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; font-size:0.85rem; padding:4px 0;">
+                        <span style="color:var(--text-secondary);">Number of tickets</span>
+                        <span id="listBreakQty">× 1</span>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; font-size:0.85rem; padding:4px 0; border-top:1px solid var(--border-color); margin-top:4px; padding-top:8px;">
+                        <span style="font-weight:600; color:var(--text-secondary);">Subtotal (Price × Qty)</span>
+                        <span style="font-weight:600;" id="listBreakSubtotal">₹0</span>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; font-size:0.85rem; padding:4px 0;">
+                        <span style="color:var(--text-secondary);">Platform fee (one-time)</span>
+                        <span style="color:var(--accent-2);">+ ₹40</span>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; font-size:1rem; padding-top:8px; border-top:2px solid var(--accent); margin-top:4px;">
+                        <span style="font-weight:700; color:var(--accent);">Total Buyer Pays</span>
+                        <span style="font-weight:700; color:var(--accent); font-size:1.2rem;" id="listBreakTotal">₹0</span>
+                    </div>
+                    <div style="font-size:0.7rem; color:var(--text-muted); text-align:right; margin-top:4px;">
+                        Platform fee: ₹40 added to total
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" onclick="confirmListing('${eventId}')" id="listConfirmBtn" style="width:100%; justify-content:center;">
+                    <i class="fas fa-check"></i> List Ticket (Pay ₹40 fee)
+                </button>
+            `;
+
+            updateListingBreakdown(originalPrice);
+        }
+
+
+        function changeListingQty(delta, maxTickets) {
+            var input = document.getElementById('listingQty');
+            var current = parseInt(input.value) || 1;
+            var newVal = Math.max(1, Math.min(maxTickets, current + delta));
+            input.value = newVal;
+            var priceInput = document.getElementById('listingPrice');
+            var origPrice = parseInt(priceInput.max) || 0;
+            updateListingBreakdown(origPrice);
+        }
+
+        function updateListingBreakdown(originalPrice) {
+            var qty = parseInt(document.getElementById('listingQty').value) || 1;
+            var sellPrice = parseInt(document.getElementById('listingPrice').value) || 0;
+            var platformFee = 40;
+            var totalPrice = (sellPrice * qty);
+            var buyerTotal = totalPrice + platformFee;
+
+            document.getElementById('listBreakSellPrice').textContent = '₹' + Number(sellPrice).toLocaleString('en-IN');
+            document.getElementById('listBreakQty').textContent = '× ' + qty;
+            document.getElementById('listBreakSubtotal').textContent = '₹' + Number(totalPrice).toLocaleString('en-IN');
+            document.getElementById('listBreakTotal').textContent = '₹' + Number(buyerTotal).toLocaleString('en-IN');
+
+            var errorEl = document.getElementById('listingPriceError');
+            if (sellPrice > originalPrice && originalPrice > 0) {
+                errorEl.style.display = 'block';
+                document.getElementById('listingPrice').style.borderColor = 'var(--accent-2)';
+            } else {
+                errorEl.style.display = 'none';
+                document.getElementById('listingPrice').style.borderColor = '';
+            }
+        }
+
+        
+
+        async function confirmListing(eventId) {
+            var qty = parseInt(document.getElementById('listingQty').value) || 1;
+            var sellPrice = parseInt(document.getElementById('listingPrice').value) || 0;
+
+            if (qty < 1) {
+                showToast('Please select at least 1 ticket', 'error');
+                return;
+            }
+
+            if (sellPrice <= 0) {
+                showToast('Please enter a valid selling price', 'error');
+                return;
+            }
+
+            var btn = document.getElementById('listConfirmBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner"></span> Listing...';
+
+            try {
+                var response = await fetch(API_URL + '/marketplace/list', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        Authorization: 'Bearer ' + token
+                    },
+                    body: JSON.stringify({
+                        event_id: eventId,
+                        quantity_to_sell: qty,
+                        selling_price: sellPrice
+                    })
+                });
+
+                var data = await response.json();
+
+                if (data.success) {
+                   showToast('✅ Ticket listed successfully! ₹' + data.platform_fee + ' platform fee charged.', 'success');
+                   closeModal('listTicketModal');
+                   loadMarketplace();
+                   }
+                 else {
+                    showToast(data.message || 'Listing failed', 'error');
+                    loadEligibleEvents();
+                }
+            } catch (error) {
+                console.error('List ticket error:', error);
+                showToast('Server error. Please try again.', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-check"></i> List Ticket';
+            }
+        }
+
+
+        // ==========================================
+        // Toast Notifications
+        // ==========================================
+        var toastTimeout;
+
+        function showToast(message, type) {
+            type = type || 'success';
+            var toast = document.getElementById('toast');
+            var icons = { success: '✅', error: '❌' };
+            toast.innerHTML = '<span class="icon">' + (icons[type] || '📢') + '</span> ' + message;
+            toast.className = 'show ' + type;
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(function() { toast.className = ''; }, 3500);
+        }
+
+        // ==========================================
+        // Scroll to Top
+        // ==========================================
+        function setupScrollTop() {
+            window.addEventListener('scroll', function() {
+                var btn = document.getElementById('scrollTop');
+                if (window.scrollY > 400) {
+                    btn.classList.add('show');
+                } else {
+                    btn.classList.remove('show');
+                }
+            });
+        }
+
+        // ==========================================
+        // Keyboard Shortcuts
+        // ==========================================
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal-overlay.open').forEach(function(el) {
+                    el.classList.remove('open');
+                    document.body.style.overflow = '';
+                });
+            }
+        });
+
+        console.log('StepOut Platform Loaded Successfully');
+    </script>
+</body>
+</html>
